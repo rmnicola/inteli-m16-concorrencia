@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Post-mortem da P1</title>
+<title>Lista 2</title>
 <style>
 /* Design system Inteli: apresentações em HTML (graduação, com as telas do Exec preservadas).
    Tela fixa de 1600 × 900. O deck.js escala a tela para caber na janela.
@@ -503,6 +503,17 @@ em { font-style: normal; color: var(--destaque); }
 .slide .tk-comentario { color: var(--cinza-escuro); font-style: italic; }   /* 7,0:1 */
 .slide .tk-operador, .slide .tk-pontuacao { color: var(--cinza-medio); }    /* 9,1:1 */
 
+/* Rolagem (pedido do professor, 01/12/2026): enunciados e alternativas não são encurtados para caber no slide.
+   Quando o conteúdo passa da altura útil, a coluna ganha barra de rolagem própria; o slide continua 1600 × 900. */
+.slide.questao .q-esq, .slide.questao .q-dir, .slide.questao .q-fb { max-height: 730px; overflow-y: auto; overscroll-behavior: contain; }
+.slide.questao .q-esq, .slide.questao .q-dir { padding-right: 12px; }
+.slide.dissertativa .d-corpo, .slide.dissertativa .d-codigo { max-height: 680px; overflow-y: auto; overscroll-behavior: contain; padding-right: 12px; }
+.slide .q-esq, .slide .q-dir, .slide .q-fb, .slide .d-corpo, .slide .d-codigo { scrollbar-width: thin; scrollbar-color: var(--cinza-medio) transparent; }
+.slide .bloco-codigo { flex: none; }
+@media print {   /* no PDF não há rolagem: a coluna aparece inteira */
+  .slide.questao .q-esq, .slide.questao .q-dir, .slide.questao .q-fb, .slide.dissertativa .d-corpo, .slide.dissertativa .d-codigo { max-height: none; overflow: visible; }
+}
+
 /* Dissertativas, sem resposta */
 .slide.dissertativa .q-rot { left: 120px; top: 110px; }
 .slide.dissertativa .d-corpo { position: absolute; left: 120px; top: 180px; width: 1360px; display: flex; flex-direction: column; gap: 22px; }
@@ -518,212 +529,126 @@ em { font-style: normal; color: var(--destaque); }
 <img id="logo-modelo" src="data:image/png;base64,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" alt="" hidden>
 <main class="deck"></main>
 <script>
-/* Post-mortem da P1 (11/11/2026): as questões do componente específico da prova, já aplicada, no formato da lista
-   de exercícios (skill lista-exercicios). Enunciados e alternativas iguais aos da prova; o feedback de cada
-   alternativa vem da justificativa do gabarito. A discursiva fica no fim, sem resposta. */
+/* Lista 2: variáveis de condição e semáforos (caps. 30 e 31), no formato da lista de exercícios
+   (skill lista-exercicios). */
 window.LISTA = {
-  titulo: "M16 - Post-mortem da P1",
-  subtitulo: "Threads, locks e estruturas de dados com locks",
-  mostrarGrau: false,   // o post-mortem não mostra o grau das questões
-  questoes: [
-    // ---------------------------------------------------------------- Questão 05
+  "titulo": "M16 - Lista 2",
+  "subtitulo": "Variáveis de condição e semáforos (caps. 30 e 31)",
+  "mostrarGrau": false,
+  "questoes": [
     {
-      dif: "fácil", cap: 26,
-      enunciado: "Um processo cria quatro threads, que executam o mesmo código e acessam as mesmas variáveis globais.",
-      comando: "**Qual destes elementos é próprio de cada thread**, sem ser compartilhado com as outras threads do processo?",
-      alt: [
-        "A área de **heap** de alocação dinâmica.",
-        "O conjunto de **variáveis globais**.",
-        "A **pilha** de chamadas de funções.",
-        "O **espaço de endereçamento** virtual.",
+      "dif": "média",
+      "cap": 30,
+      "enunciado": "Para a thread principal esperar uma thread filha terminar, uma equipe escreveu estas funções. A filha chama `thr_exit()` no fim, e a principal chama `thr_join()` logo depois de criar a filha:",
+      "codigo": [
+        {
+          "titulo": "join.c",
+          "fonte": 20,
+          "texto": "void thr_exit() {\n    pthread_mutex_lock(&m);\n    pthread_cond_signal(&c);\n    pthread_mutex_unlock(&m);\n}\n\nvoid thr_join() {\n    pthread_mutex_lock(&m);\n    pthread_cond_wait(&c, &m);\n    pthread_mutex_unlock(&m);\n}"
+        }
       ],
-      gab: 2,
-      fb: [
-        "Essa alternativa representa um erro comum: achar que cada thread tem o próprio heap. O heap faz parte do espaço de endereçamento comum, e a memória que uma thread aloca com `malloc` pode ser usada por qualquer outra.",
-        "Essa alternativa representa um erro comum: achar que cada thread tem a própria cópia das variáveis globais. Elas são compartilhadas, e é justamente por isso que aparecem condições de corrida sobre elas.",
-        "Isso mesmo. As threads de um processo compartilham o mesmo espaço de endereçamento, mas cada uma tem o próprio estado de execução: contador de programa, registradores e uma pilha só dela, onde ficam as variáveis locais, os parâmetros e os endereços de retorno das funções que ela chama.",
-        "Essa alternativa representa um erro comum: tratar a thread como se fosse um processo. Processos têm espaços de endereçamento separados; as threads de um mesmo processo compartilham o mesmo, e é isso que as diferencia de processos.",
+      "depois": "Na maioria das execuções funciona, mas às vezes a thread principal **fica bloqueada para sempre** em `thr_join()`.",
+      "comando": "**Por que isso acontece, e o que falta no código?**",
+      "alt": [
+        "Se a filha **sinaliza antes** de a principal chamar o wait, o sinal se perde; falta uma **variável de estado** testada antes de dormir.",
+        "A principal dorme no wait **segurando o lock** `m`, e a filha fica parada no lock sem conseguir sinalizar; falta soltar o lock antes do wait.",
+        "O `pthread_cond_signal` acorda **uma thread qualquer** do processo, não necessariamente a principal; falta indicar ao signal qual thread acordar.",
+        "Com **várias CPUs**, as duas threads podem adquirir o lock `m` ao mesmo tempo e se atrapalhar; falta trocar o mutex por um **spin lock**."
       ],
-      revisar: "OSTEP, cap. 26, introdução do capítulo e fig. 26.1 (Single-Threaded And Multi-Threaded Address Spaces)",
+      "gab": 0,
+      "fb": [
+        "Isso mesmo. Se a filha chama `thr_exit()` antes de a principal chegar ao wait, ninguém dorme em `c` e o sinal não tem efeito: uma variável de condição não guarda sinais. A correção é a variável `done`: a filha põe `done = 1` antes de sinalizar, e a principal só dorme `while (done == 0)`.",
+        "Essa alternativa representa um erro comum: achar que o wait dorme segurando o lock. O `pthread_cond_wait` solta `m` ao dormir, de forma atômica, e a filha consegue pegá-lo.",
+        "Essa alternativa representa um erro comum: achar que o sinal é global. O `signal` acorda uma thread da fila daquela variável de condição, e só a principal dorme em `c`.",
+        "Essa alternativa representa um erro comum: desconfiar que o lock falha com várias CPUs. O mutex garante exclusão mútua com qualquer número de CPUs, e um spin lock não mudaria a perda do sinal."
+      ],
+      "revisar": "OSTEP, cap. 30, seção 30.1 (Definition and Routines), figs. 30.3 e 30.4"
     },
-    // ---------------------------------------------------------------- Questão 06
     {
-      dif: "fácil", cap: 26,
-      enunciado: "A thread principal de um programa, compilado sem otimizações, cria duas threads e espera que as duas terminem, com `pthread_join`. Cada thread executa 1 milhão de vezes o comando `counter = counter + 1;` sobre a variável global `counter`, que começa em 0. A cada execução do programa, o valor final de `counter` **muda** e quase sempre fica **abaixo de 2 milhões**.",
-      comando: "**Qual é a causa** desse comportamento?",
-      alt: [
-        "Cada CPU guarda `counter` na própria **cache**, e as escritas de uma thread não chegam à cache da outra.",
-        "O incremento vira **três instruções**, e outra thread pode alterar `counter` entre a leitura e a escrita.",
-        "Cada thread trabalha sobre uma **cópia própria** de `counter`, e prevalece a cópia da última thread que termina.",
-        "O escalonador interrompe as threads **antes do fim do laço**, e às vezes parte dos incrementos não chega a executar.",
+      "dif": "média",
+      "cap": 31,
+      "enunciado": "Ao iniciar, um serviço cria uma thread que **carrega a configuração** do disco. A thread principal só pode começar a atender pedidos **depois** que a configuração estiver carregada. A equipe usou o semáforo `pronto`:",
+      "codigo": [
+        {
+          "titulo": "config.c",
+          "fonte": 17,
+          "texto": "sem_t pronto;\n\nvoid *carrega(void *arg) {\n    le_configuracao();\n    sem_post(&pronto);            // avisa que terminou\n    return NULL;\n}\n\nint main() {\n    pthread_t t;\n    sem_init(&pronto, 0, VALOR);  // VALOR = ?\n    pthread_create(&t, NULL, carrega, NULL);\n    sem_wait(&pronto);            // espera a configuração\n    atende_pedidos();\n}"
+        }
       ],
-      gab: 1,
-      fb: [
-        "Essa alternativa representa um erro comum: atribuir a perda à cache. O hardware mantém as caches coerentes; o problema não é uma escrita deixar de ser vista, mas as duas threads lerem o mesmo valor antes de qualquer uma escrever.",
-        "Isso mesmo. O comando vira três instruções de máquina: carregar `counter` num registrador, somar 1 e guardar o resultado. Se outra thread lê `counter` entre o carregamento e o armazenamento, seja por uma troca de thread, seja rodando ao mesmo tempo em outra CPU, as duas gravam o mesmo resultado e um incremento se perde. O resultado depende da intercalação: é uma condição de corrida, e o trecho que acessa `counter` é uma seção crítica.",
-        "Essa alternativa representa um erro comum: achar que cada thread tem a própria cópia das globais. `counter` é compartilhada; com cópias separadas, o resultado seria sempre exatamente 1 milhão, e não um valor que varia.",
-        "Essa alternativa representa um erro comum: achar que a preempção faz a thread perder trabalho. A interrupção apenas adia a execução: a thread volta de onde parou, e o `pthread_join` garante que o programa só termina depois que as duas threads concluem o laço.",
+      "comando": "**Qual deve ser o `VALOR` inicial de `pronto`, e por quê?**",
+      "alt": [
+        "**1**, o valor usual de um semáforo: a principal passa no primeiro wait, e o post da carga só repõe o valor.",
+        "**2**, uma unidade para cada thread envolvida: assim nenhuma das duas dorme na sua operação no semáforo.",
+        "**0**, mas só se a principal chegar primeiro ao wait: se o post vier antes, ele **se perde**, como um sinal de CV.",
+        "**0**: a principal só passa após um post; se ele vier antes, **fica guardado** no valor e o wait retorna na hora."
       ],
-      revisar: "OSTEP, cap. 26, seção 26.3 (Why It Gets Worse: Shared Data) e seção 26.4 (The Heart Of The Problem: Uncontrolled Scheduling)",
+      "gab": 3,
+      "fb": [
+        "Essa alternativa representa um erro comum: tratar todo semáforo como lock. Com valor 1, o primeiro wait retorna na hora, e a principal atenderia pedidos com a configuração ainda por carregar.",
+        "Essa alternativa representa um erro comum: achar que o valor inicial é o número de threads. Com 2, a principal também passa sem esperar a carga.",
+        "Essa alternativa representa um erro comum: transferir ao semáforo o comportamento da variável de condição. O semáforo guarda o post no seu valor, e por isso a ordem de chegada não importa.",
+        "Isso mesmo. Para ordenar eventos, o semáforo começa em 0. Se a principal chega primeiro, o wait leva o valor a −1 e ela dorme até o post. Se a carga termina primeiro, o post leva o valor a 1, e o wait o leva a 0 e retorna sem dormir."
+      ],
+      "revisar": "OSTEP, cap. 31, seção 31.3 (Semaphores For Ordering), figs. 31.6 a 31.8"
     },
-    // ---------------------------------------------------------------- Questão 07
     {
-      dif: "média", cap: 27,
-      enunciado: "Considere o código a seguir. A thread principal cria a thread, espera o seu término com `pthread_join` e usa o valor devolvido.",
-      codigo: [{ titulo: "mythread.c", fonte: 20, texto: `typedef struct { int x; int y; } myret_t;
-
-void *mythread(void *arg) {
-    myret_t r;
-    r.x = 1;
-    r.y = 2;
-    return (void *) &r;
-}
-
-// na thread principal:
-pthread_t p;
-myret_t *m;
-pthread_create(&p, NULL, mythread, NULL);
-pthread_join(p, (void **) &m);
-printf("%d %d\\n", m->x, m->y);` }],
-      comando: "**Qual é o erro** desse código, que às vezes até imprime `1 2`?",
-      alt: [
-        "Falta um **lock** em volta das atribuições a `r`, pois a thread principal pode ler `r` enquanto ela é escrita.",
-        "A função **`pthread_join`** não devolve o retorno da thread; o resultado deveria ir para uma variável global.",
-        "A thread deveria terminar com **`pthread_exit`**, porque o `return` encerra o processo inteiro.",
-        "A **variável local** `r` deixa de existir quando `mythread` retorna, e o ponteiro devolvido fica inválido.",
+      "dif": "média",
+      "cap": 31,
+      "enunciado": "Um serviço de relatórios usa **200 threads**, todas executando a função abaixo. Só `processa_pesado()` usa muita memória: **2 GB** por thread, durante alguns segundos.",
+      "codigo": [
+        {
+          "titulo": "relatorio.c",
+          "fonte": 17,
+          "texto": "sem_t vagas;            // sem_init(&vagas, 0, VALOR)\n\nvoid *relatorio(void *arg) {\n    prepara();          // pouca memória\n    /* ponto 1 */\n    processa_pesado();  // aloca 2 GB por alguns segundos\n    /* ponto 2 */\n    finaliza();         // pouca memória\n    return NULL;\n}"
+        }
       ],
-      gab: 3,
-      fb: [
-        "Essa alternativa representa um erro comum: pôr um lock em todo erro de concorrência. O `pthread_join` só retorna depois que a thread terminou, então não há leitura concorrente com a escrita; um lock não resolveria o problema, que é o tempo de vida de `r`.",
-        "Essa alternativa representa um erro comum: desconhecer a API. O segundo argumento de `pthread_join` serve exatamente para receber o valor de retorno da thread.",
-        "Essa alternativa representa um erro comum: confundir o retorno da função da thread com o retorno de `main`. O `return` em `mythread` encerra só aquela thread, com o mesmo efeito de `pthread_exit` com o valor devolvido.",
-        "Isso mesmo. Variáveis locais ficam na pilha da thread. Quando `mythread` retorna, `r` é desalocada, e o ponteiro devolvido aponta para memória que pode ser reaproveitada a qualquer momento: o comportamento é indefinido, e imprimir `1 2` é só coincidência. O correto é alocar o resultado no heap, com `malloc`, ou recebê-lo por um ponteiro passado como argumento.",
+      "depois": "A máquina tem **32 GB** disponíveis para esse trecho; quando o total passa disso, ela entra em swap e tudo fica lento. A equipe quer **o maior número de threads em `processa_pesado()` ao mesmo tempo** sem passar do limite de memória.",
+      "comando": "**Qual solução atende ao objetivo?**",
+      "alt": [
+        "`VALOR` = **1**, com `sem_wait` no ponto 1 e `sem_post` no ponto 2, para que a memória nunca seja disputada.",
+        "`VALOR` = **16**, com `sem_wait` no ponto 1 e `sem_post` no ponto 2, para que no máximo 16 fiquem no trecho.",
+        "`VALOR` = **200**, com `sem_wait` no ponto 1 e `sem_post` no ponto 2, para que cada thread tenha a própria vaga.",
+        "`VALOR` = **16**, com `sem_post` no ponto 1 e `sem_wait` no ponto 2, para que cada thread reserve a vaga ao entrar."
       ],
-      revisar: "OSTEP, cap. 27, seção 27.2 (Thread Completion) e fig. 27.3",
+      "gab": 1,
+      "fb": [
+        "Essa alternativa representa um erro comum: usar o semáforo como lock por segurança. A memória nunca passa do limite, mas só uma thread por vez entra no trecho, o que desperdiça 15 das 16 vagas.",
+        "Isso mesmo. Com 32 GB e 2 GB por thread, cabem 16 threads no trecho. O semáforo com valor inicial 16 conta essas vagas: cada wait pega uma, e a 17ª thread dorme até alguma sair e fazer o post. É o thread throttling.",
+        "Essa alternativa representa um erro comum: achar que o valor inicial é o número de threads. Com 200 vagas, ninguém espera, as 200 podem entrar juntas e a máquina entra em swap.",
+        "Essa alternativa representa um erro comum: inverter o papel das operações. O post antes do trecho aumenta o valor em vez de pegar uma vaga, e o semáforo não limita nada."
+      ],
+      "revisar": "OSTEP, cap. 31, seção 31.7 (Thread Throttling)"
     },
-    // ---------------------------------------------------------------- Questão 08
     {
-      dif: "média", cap: 28,
-      enunciado: "Uma equipe implementou um lock usando apenas a variável `flag`, que começa em 0. Em testes com duas threads, às vezes **as duas entram na seção crítica ao mesmo tempo**.",
-      codigo: [{ titulo: "lock.c", fonte: 20, texto: `void lock(lock_t *mutex) {
-    // espera enquanto estiver ocupado
-    while (mutex->flag == 1)
-        ;
-    mutex->flag = 1;   // pega o lock
-}
-
-void unlock(lock_t *mutex) {
-    mutex->flag = 0;
-}` }],
-      comando: "**Por que** essa implementação **não garante exclusão mútua**?",
-      alt: [
-        "O teste de `flag` e a atribuição `flag = 1` são **passos separados**: duas threads podem ver 0 antes que uma grave 1.",
-        "A thread que espera **desperdiça CPU** girando no `while`, e esse tempo perdido pode deixar outra thread passar à frente.",
-        "Falta declarar `flag` como **`volatile`**, o que tornaria o teste e a atribuição uma operação atômica.",
-        "A thread que espera deveria ceder a CPU com **`yield`** em vez de girar; com essa troca, o código ficaria correto.",
+      "dif": "média",
+      "cap": 31,
+      "enunciado": "Uma tabela de preços é consultada por **centenas de threads** e atualizada por **uma thread** a cada minuto. Ela é protegida por este lock de leitores e escritores, em que `lock` e `writelock` são semáforos que começam em 1 e `readers` começa em 0:",
+      "codigo": [
+        {
+          "titulo": "rwlock.c",
+          "fonte": 18,
+          "texto": "void acquire_readlock(rwlock_t *rw) {\n    sem_wait(&rw->lock);\n    rw->readers++;\n    if (rw->readers == 1)  // primeiro leitor\n        sem_wait(&rw->writelock);\n    sem_post(&rw->lock);\n}\n\nvoid release_readlock(rwlock_t *rw) {\n    sem_wait(&rw->lock);\n    rw->readers--;\n    if (rw->readers == 0)  // último leitor\n        sem_post(&rw->writelock);\n    sem_post(&rw->lock);\n}\n\nvoid acquire_writelock(rwlock_t *rw) {\n    sem_wait(&rw->writelock);\n}\nvoid release_writelock(rwlock_t *rw) {\n    sem_post(&rw->writelock);\n}"
+        }
       ],
-      gab: 0,
-      fb: [
-        "Isso mesmo. Entre ler `flag` (e sair do `while`) e gravar 1, uma thread pode ser interrompida. Se a outra rodar nesse intervalo, ela também lê 0, sai do laço e pega o lock; quando a primeira volta, também grava 1 e entra. Por isso o hardware oferece instruções atômicas, como test-and-set, que leem e escrevem numa só operação indivisível.",
-        "Essa alternativa representa um erro comum: confundir desempenho com correção. Girar desperdiça CPU, mas não é isso que deixa duas threads entrarem.",
-        "Essa alternativa representa um erro comum: confundir `volatile` com atomicidade. `volatile` só obriga o compilador a ler e gravar `flag` na memória a cada acesso; o teste e a atribuição continuam sendo duas operações separadas, e a mesma intercalação continua possível.",
-        "Essa alternativa representa um erro comum: achar que ceder a CPU resolve a corrida. O `yield` muda só o que a thread faz enquanto espera; o teste e a atribuição continuam separados, e a mesma intercalação continua possível.",
+      "depois": "No horário de pico, as consultas funcionam normalmente, mas a thread de atualização fica parada em `acquire_writelock()`: a atualização **demora muitos minutos** e às vezes **não acontece**.",
+      "comando": "**Qual é a causa?**",
+      "alt": [
+        "O escritor espera os leitores **sem necessidade**, já que leituras não alteram os dados; o erro é pegar o `writelock` enquanto há leitores.",
+        "Os leitores **giram** no `sem_wait(&rw->writelock)` e ocupam a CPU, e a thread do escritor raramente é escolhida para rodar.",
+        "Enquanto houver algum leitor dentro, os novos entram sem esperar o `writelock`; com consultas sem parar, o escritor **passa fome**.",
+        "Cada leitor que entra faz wait no `writelock`, e o valor fica **muito negativo**; o escritor espera até ele voltar a 1."
       ],
-      revisar: "OSTEP, cap. 28, seção 28.6 (A Failed Attempt: Just Using Loads/Stores), figs. 28.1 e 28.2",
-    },
-    // ---------------------------------------------------------------- Questão 09
-    {
-      dif: "média", cap: 28,
-      enunciado: "Dois locks garantem exclusão mútua: um feito com a instrução **test-and-set** e um **ticket lock**, feito com a instrução **fetch-and-add**.",
-      comando: "**O que o ticket lock garante a mais?**",
-      alt: [
-        "Que a thread que não consegue o lock **dorme** numa fila, sem girar, até que o lock seja liberado.",
-        "Que o lock funciona **sem instrução atômica** do hardware, só com leituras e escritas comuns.",
-        "Que as threads obtêm o lock na **ordem em que pediram**, e toda thread que espera acaba entrando.",
-        "Que cada thread **espera menos** pelo lock, porque, com a fila em ordem, nenhuma gira à toa.",
+      "gab": 2,
+      "fb": [
+        "Essa alternativa representa um erro comum: achar que leituras não precisam ser excluídas da escrita. Uma consulta durante a atualização poderia ler preços pela metade; esperar os leitores saírem é o que garante a correção.",
+        "Essa alternativa representa um erro comum: achar que `sem_wait` gira. A thread que espera num semáforo dorme; além disso, só o primeiro leitor faz wait no `writelock`.",
+        "Isso mesmo. Só o primeiro leitor pega o `writelock`, e só o último o devolve. Enquanto houver ao menos um leitor dentro, os que chegam apenas incrementam `readers` e entram, mesmo com o escritor esperando. No pico, `readers` nunca volta a 0, e o escritor passa fome.",
+        "Essa alternativa representa um erro comum: ler o código como se todo leitor decrementasse o `writelock`. Só o primeiro faz wait nele (e só o último faz post); os outros apenas incrementam `readers`."
       ],
-      gab: 2,
-      fb: [
-        "Essa alternativa representa um erro comum: confundir o ticket lock com os locks que põem a thread para dormir. Ele também gira: quem espera fica num laço testando `turn`.",
-        "Essa alternativa representa um erro comum: confundir o ticket lock com soluções só de software, como a de Peterson. Ele depende do fetch-and-add, que é uma instrução atômica do hardware.",
-        "Isso mesmo. Cada thread pega um número (fetch-and-add em `ticket`) e espera até que `turn` chegue a ele; a cada unlock, `turn` avança. As threads entram na ordem de chegada e nenhuma espera para sempre: o lock é justo. No spin lock com test-and-set, quem pega o lock depende da intercalação, e uma thread pode girar indefinidamente (seção 28.8).",
-        "Essa alternativa representa um erro comum: achar que um lock justo é mais rápido. A ordem de chegada não reduz a espera, e as threads do ticket lock giram tanto quanto as do test-and-set; justiça e desempenho são critérios diferentes (seção 28.4).",
-      ],
-      revisar: "OSTEP, cap. 28, seção 28.11 (Fetch-And-Add), seção 28.8 (Evaluating Spin Locks) e seção 28.4 (Evaluating Locks)",
-    },
-    // ---------------------------------------------------------------- Questão 10
-    {
-      dif: "média", cap: 29,
-      enunciado: "No **contador aproximado**, cada CPU tem um contador local com o próprio lock, e há um contador global com outro lock. A thread incrementa o contador local da sua CPU e, quando ele atinge o **limiar S**, transfere o valor para o global e zera o local.",
-      comando: "**O que acontece ao aumentar S?**",
-      alt: [
-        "O contador fica **mais preciso**, porque cada transferência leva ao global mais incrementos de uma só vez.",
-        "O contador escala **pior**, porque cada local acumula mais incrementos e o **lock local** fica mais disputado.",
-        "O contador passa a **perder incrementos**, porque o que sobra nos locais é descartado na transferência.",
-        "O contador escala **melhor**, porque o lock global é usado menos vezes, mas o global fica **mais atrasado**.",
-      ],
-      gab: 3,
-      fb: [
-        "Essa alternativa representa um erro comum: inverter a relação entre escalabilidade e precisão. Transferir mais incrementos de cada vez significa transferir menos vezes, e o global fica mais atrasado.",
-        "Essa alternativa representa um erro comum: pôr a disputa no lugar errado. O lock local é usado só pelas threads da mesma CPU, e o número de vezes que ele é adquirido (uma por incremento) não depende de S.",
-        "Essa alternativa representa um erro comum: confundir atraso com perda. Nenhum incremento é descartado: o que está nos contadores locais ainda não chegou ao global, mas chega na próxima transferência.",
-        "Isso mesmo. Com S maior, as transferências ficam mais raras, e o lock global, que é o ponto de disputa entre as CPUs, é adquirido menos vezes: o contador escala melhor. Em troca, cada local guarda mais incrementos ainda não transferidos, e o global pode ficar até N × S abaixo da contagem real, com N CPUs. Com S = 1 ele se comporta como o contador de um lock só; com S grande, o tempo quase não cresce com o número de threads (figs. 29.5 e 29.6).",
-      ],
-      revisar: "OSTEP, cap. 29, seção 29.1 (Concurrent Counters), figs. 29.5 e 29.6",
-    },
-    // ---------------------------------------------------------------- Questão 11
-    {
-      dif: "difícil", cap: 28,
-      enunciado: "Um serviço de log em espaço de usuário roda numa **única CPU**. As threads gravam num buffer protegido por um **spin lock** com test-and-set, e a seção crítica é **longa** (formata o texto e calcula um checksum). Com 20 threads, a vazão despenca com a CPU perto de 100%, quase todo o tempo gasto no laço de espera do `lock`.",
-
-      comando: "**Qual explicação e qual mudança** são as mais adequadas?",
-      alt: [
-        "O spin lock **não é justo** e deixa threads sem entrar; a mudança é um **ticket lock**, por ordem de chegada.",
-        "Quem espera gira a fatia inteira enquanto a dona do lock não roda; a mudança é um lock que **põe a thread para dormir**.",
-        "Com muitas threads, o test-and-set **deixa de garantir exclusão mútua**; a mudança é um ticket lock.",
-        "A seção crítica é longa demais; a mudança é **desabilitar as interrupções** enquanto ela executa.",
-      ],
-      gab: 1,
-      fb: [
-        "Essa alternativa representa um erro comum: achar que um lock justo resolve o desperdício. O sintoma não é a inanição de algumas threads, e o ticket lock também gira: o desperdício continua.",
-        "Isso mesmo. Numa CPU única, quando o escalonador interrompe a dona do lock no meio da seção crítica longa, nenhuma outra thread avança: cada uma gasta a fatia de tempo inteira girando, e a dona do lock pode esperar até N − 1 fatias para voltar e liberá-lo. A saída é deixar de girar: quem não consegue o lock entra numa fila e dorme (park/unpark no Solaris, futex no Linux) até ser acordado no unlock (seções 28.14 e 28.15). Ceder a CPU com `yield` ajudaria, mas ainda custaria uma troca de contexto por thread em espera a cada volta (seção 28.13).",
-        "Essa alternativa representa um erro comum: confundir desempenho com correção. O test-and-set garante exclusão mútua com qualquer número de threads; o problema aqui é desempenho.",
-        "Essa alternativa representa um erro comum: recorrer à primeira solução para exclusão mútua, que não vale aqui. Desabilitar interrupções é uma operação privilegiada, que um programa em espaço de usuário não pode executar; e, mesmo no kernel, mantê-las desabilitadas durante uma seção crítica longa faz o sistema perder interrupções (seção 28.5).",
-      ],
-      revisar: "OSTEP, cap. 28, seção 28.8 (Evaluating Spin Locks), seção 28.12 (Too Much Spinning: What Now?) e seção 28.14 (Using Queues: Sleeping Instead Of Spinning)",
-    },
-    // ---------------------------------------------------------------- Questão 12
-    {
-      dif: "difícil", cap: 29,
-      enunciado: "Uma **lista encadeada** protegida por **um único lock** passa a usar **hand-over-hand locking**: cada nó tem o próprio lock, e a thread pega o lock do próximo nó antes de soltar o do atual. Com 8 threads em 8 CPUs, fazendo buscas e inserções numa lista de 10 mil nós, a nova versão fica **mais lenta**.",
-
-      comando: "**Qual explicação e qual decisão** são as mais adequadas?",
-      alt: [
-        "Pegar e soltar um lock **a cada nó** custa mais do que se ganha; a decisão é voltar ao lock único ou a locks maiores.",
-        "Cada thread segura **dois locks** ao mesmo tempo; a decisão é soltar o lock do nó atual antes de pegar o do próximo.",
-        "As **buscas** da versão original não usavam lock; a decisão é voltar ao lock único, mas retirá-lo das buscas.",
-        "O ganho só aparece em **listas maiores**; a decisão é manter a nova versão e repetir o teste com 1 milhão de nós.",
-      ],
-      gab: 0,
-      fb: [
-        "Isso mesmo. O hand-over-hand deixa várias threads percorrerem a lista ao mesmo tempo, mas cobra a aquisição e a liberação de um lock em cada nó visitado, e esse custo costuma superar o ganho. A recomendação é começar com um lock único e só refinar quando houver um problema de desempenho medido; quando refinar, fazer cada lock proteger uma parte maior, como um lock a cada tantos nós ou uma tabela hash com um lock por bucket (seção 29.4).",
-        "Essa alternativa representa um erro comum: achar que segurar dois locks é o problema, quando é isso que garante a correção. Segurar o lock do próximo nó antes de soltar o atual impede que outra thread remova ou altere esse nó no meio da travessia; soltar antes abre uma condição de corrida.",
-        "Essa alternativa representa um erro comum: achar que leituras não precisam de lock. Sem lock, uma busca pode ler a lista enquanto uma inserção a altera e seguir ponteiros inconsistentes; na versão original, as buscas também adquiriam o lock.",
-        "Essa alternativa representa um erro comum: achar que granularidade mais fina sempre acaba escalando. O custo de um lock por nó é pago em todos os nós visitados, qualquer que seja o tamanho da lista; mesmo com listas muito grandes e muitas threads, o hand-over-hand dificilmente supera o lock único.",
-      ],
-      revisar: "OSTEP, cap. 29, seção 29.2 (Concurrent Linked Lists), seção 29.4 (Concurrent Hash Table) e seção 29.5 (Summary)",
-    },
+      "revisar": "OSTEP, cap. 31, seção 31.5 (Reader-Writer Locks), fig. 31.13"
+    }
   ],
-  dissertativas: [
-    {
-      enunciado: "Um painel mostra quantos pacotes um servidor já processou no dia. O servidor tem **8 CPUs** e **8 threads**, cada uma fixada numa CPU; a cada pacote, a thread executa `total = total + 1;` sobre a global `total`, **sem sincronização**. No pico (cerca de **16 milhões de pacotes por segundo**), o painel mostra **menos pacotes** que a placa de rede.",
-      itens: [
-        "a) **Explique** a perda e **mostre uma intercalação** de duas threads, instrução por instrução, em que uma atualização se perde.",
-        "b) **Proponha** um lock, **indique** a instrução atômica em que ele se apoia e **justifique** se é melhor girar ou dormir.",
-      ],
-      fechamento: "Justifique cada decisão.",
-    },
-  ],
+  "dissertativas": []
 };
 
 </script>
@@ -742,26 +667,15 @@ window.LIVRO = {
     "33": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-events.pdf"
   },
   "paginas": {
-    "26|fig|26.1": 2,
-    "26|intro|26": 1,
-    "26|secao|26.3": 6,
-    "26|secao|26.4": 9,
-    "27|secao|27.2": 2,
-    "27|fig|27.3": 5,
-    "28|secao|28.6": 5,
-    "28|fig|28.1": 5,
-    "28|fig|28.2": 6,
-    "28|secao|28.11": 12,
-    "28|secao|28.8": 9,
-    "28|secao|28.4": 3,
-    "29|secao|29.1": 1,
-    "29|fig|29.5": 6,
-    "29|fig|29.6": 6,
-    "28|secao|28.12": 13,
-    "28|secao|28.14": 15,
-    "29|secao|29.2": 7,
-    "29|secao|29.4": 12,
-    "29|secao|29.5": 12
+    "30|secao|30.1": 2,
+    "30|fig|30.3": 3,
+    "30|fig|30.4": 4,
+    "31|secao|31.3": 4,
+    "31|fig|31.6": 5,
+    "31|fig|31.8": 6,
+    "31|secao|31.7": 16,
+    "31|secao|31.5": 11,
+    "31|fig|31.13": 12
   }
 };
 
@@ -787,7 +701,8 @@ window.LIVRO = {
   const marcar = (s) => esc(s)
     .replace(/\*\*`([^`]+)`\*\*/g, "<b><code>$1</code></b>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\n/g, "<br>");   // quebra de linha manual (ex.: passos de uma sequência)
   const logo = () => { const i = h("img", "logo"); i.src = LOGO; i.alt = "inteli"; return i; };
   const slide = (cls, attrs = {}) => {
     const s = h("section", "slide sem-numero" + (cls ? " " + cls : ""));  // o número do slide não é o da questão
@@ -874,6 +789,7 @@ window.LIVRO = {
     const en = h("p", "q-enunciado"); en.innerHTML = marcar(q.enunciado);
     esq.append(en);
     (q.codigo || []).forEach((c) => esq.append(blocoCodigo(c)));
+    if (q.depois) { const dp = h("p", "q-enunciado"); dp.innerHTML = marcar(q.depois); esq.append(dp); }  // texto depois do código
 
     const dir = h("div", "q-dir");
     const cmd = h("p", "q-comando"); cmd.innerHTML = marcar(q.comando);

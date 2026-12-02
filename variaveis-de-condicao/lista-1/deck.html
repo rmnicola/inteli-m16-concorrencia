@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Post-mortem da P1</title>
+<title>Lista 1</title>
 <link rel="stylesheet" href="../../.design-system/css/inteli-exec.css">
 <link rel="stylesheet" href="../../.design-system/assets/fonts/objetos/objetos.css">
 <style>
@@ -67,6 +67,17 @@
 .slide .tk-string, .slide .tk-numero, .slide .tk-constante { color: var(--lilas); }   /* 5,9:1 */
 .slide .tk-comentario { color: var(--cinza-escuro); font-style: italic; }   /* 7,0:1 */
 .slide .tk-operador, .slide .tk-pontuacao { color: var(--cinza-medio); }    /* 9,1:1 */
+
+/* Rolagem (pedido do professor, 01/12/2026): enunciados e alternativas não são encurtados para caber no slide.
+   Quando o conteúdo passa da altura útil, a coluna ganha barra de rolagem própria; o slide continua 1600 × 900. */
+.slide.questao .q-esq, .slide.questao .q-dir, .slide.questao .q-fb { max-height: 730px; overflow-y: auto; overscroll-behavior: contain; }
+.slide.questao .q-esq, .slide.questao .q-dir { padding-right: 12px; }
+.slide.dissertativa .d-corpo, .slide.dissertativa .d-codigo { max-height: 680px; overflow-y: auto; overscroll-behavior: contain; padding-right: 12px; }
+.slide .q-esq, .slide .q-dir, .slide .q-fb, .slide .d-corpo, .slide .d-codigo { scrollbar-width: thin; scrollbar-color: var(--cinza-medio) transparent; }
+.slide .bloco-codigo { flex: none; }
+@media print {   /* no PDF não há rolagem: a coluna aparece inteira */
+  .slide.questao .q-esq, .slide.questao .q-dir, .slide.questao .q-fb, .slide.dissertativa .d-corpo, .slide.dissertativa .d-codigo { max-height: none; overflow: visible; }
+}
 
 /* Dissertativas, sem resposta */
 .slide.dissertativa .q-rot { left: 120px; top: 110px; }

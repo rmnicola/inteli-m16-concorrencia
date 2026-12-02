@@ -18,7 +18,8 @@
   const marcar = (s) => esc(s)
     .replace(/\*\*`([^`]+)`\*\*/g, "<b><code>$1</code></b>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\n/g, "<br>");   // quebra de linha manual (ex.: passos de uma sequência)
   const logo = () => { const i = h("img", "logo"); i.src = LOGO; i.alt = "inteli"; return i; };
   const slide = (cls, attrs = {}) => {
     const s = h("section", "slide sem-numero" + (cls ? " " + cls : ""));  // o número do slide não é o da questão
@@ -105,6 +106,7 @@
     const en = h("p", "q-enunciado"); en.innerHTML = marcar(q.enunciado);
     esq.append(en);
     (q.codigo || []).forEach((c) => esq.append(blocoCodigo(c)));
+    if (q.depois) { const dp = h("p", "q-enunciado"); dp.innerHTML = marcar(q.depois); esq.append(dp); }  // texto depois do código
 
     const dir = h("div", "q-dir");
     const cmd = h("p", "q-comando"); cmd.innerHTML = marcar(q.comando);

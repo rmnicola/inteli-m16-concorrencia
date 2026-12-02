@@ -272,8 +272,12 @@ SECOES = (("roteiros", "Roteiros"), ("referencias", "Referências"))
 
 def nome_pagina(pagina: str) -> str:
     """Item "pagina" (um HTML da pasta da aula, como a lista de exercícios em lista/dist/index.html): é publicado
-    como <primeira pasta>.html (lista.html) e aberto no navegador, e não baixado como um "arquivo"."""
-    return Path(pagina).parts[0] + ".html"
+    como <primeira pasta>.html (lista.html) e aberto no navegador, e não baixado como um "arquivo". Uma página de
+    outra aula entra como "../<pasta da aula>/<pasta>/dist/index.html" e é publicada como <pasta>.html."""
+    partes = Path(pagina).parts
+    if partes[0] == "..":
+        partes = partes[2:]
+    return partes[0] + ".html"
 
 
 def gerar_aula(curso: dict, n: int, aula: dict) -> str:

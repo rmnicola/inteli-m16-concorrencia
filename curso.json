@@ -136,9 +136,9 @@
       "apresentacao": "apresentacao/dist/index.html",
       "roteiros": [
         {
-          "rotulo": "Post-mortem da P1 (caps. 26 a 29)",
+          "rotulo": "Lista 1 (caps. 26 a 29)",
           "tipo": "exercícios",
-          "pagina": "post-mortem/dist/index.html"
+          "pagina": "lista-1/dist/index.html"
         }
       ],
       "referencias": [
@@ -161,6 +161,18 @@
       "subtitulo": "Uma primitiva só para exclusão mútua, ordenação e contagem",
       "proposito": "Entender o semáforo como um contador de recursos, ver como ele é feito com lock e variável de condição, e usá-lo como lock, para ordenação, no produtor/consumidor e em leitores/escritores.",
       "apresentacao": "apresentacao/dist/index.html",
+      "roteiros": [
+        {
+          "rotulo": "Lista 1 (caps. 26 a 29)",
+          "tipo": "exercícios",
+          "pagina": "../variaveis-de-condicao/lista-1/dist/index.html"
+        },
+        {
+          "rotulo": "Lista 2 (caps. 30 e 31)",
+          "tipo": "exercícios",
+          "pagina": "lista-2/dist/index.html"
+        }
+      ],
       "referencias": [
         {
           "rotulo": "OSTEP, cap. 31: Semaphores",
